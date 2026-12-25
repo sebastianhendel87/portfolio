@@ -19,6 +19,7 @@
     { "src": "^/dune$", "dest": "/dune.html" },
     { "src": "^/spotify$", "dest": "/spotify.html" },
     { "src": "^/carbo-culture$", "dest": "/carbo-culture.html" },
+    { "src": "^/lassie$", "dest": "/lassie.html" },
     { "src": "^/work$", "dest": "/work.html" }
   ]
 }

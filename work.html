@@ -3,207 +3,67 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <title>Work | Sebastian Hendel</title>
-  <style>
-    :root {
-      --bg: #0a0a0a;
-      --text: #f5f5f5;
-      --text-strong: #fff;
-      --muted: #999;
-      --muted-hover: #b0b0b0;
-      --border: #222;
-    }
-    body.light {
-      --bg: #e8e6e4;
-      --text: #1a1a1a;
-      --text-strong: #0a0a0a;
-      --muted: #666;
-      --muted-hover: #333;
-      --border: #d2d0cd;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.2;
-      min-height: 100vh;
-    }
-    a { color: inherit; text-decoration: none; }
-    a:hover { opacity: 0.85; }
-
-    .navbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      padding: 32px 40px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--bg);
-    }
-    .navbar .name {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--text-strong);
-    }
-    .nav-links {
-      display: flex;
-      gap: 36px;
-      font-size: 18px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-    }
-    .nav-links a {
-      color: var(--text);
-      position: relative;
-      transition: color 0.2s ease;
-    }
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: -4px;
-      height: 2px;
-      background: currentColor;
-      width: 0;
-      transition: width 0.3s ease;
-    }
-    .nav-links a:hover { color: var(--muted-hover); }
-    .nav-links a:hover::after { width: 100%; }
-    .nav-links a.active { color: var(--muted); }
-
-    .work-list {
-      padding: 120px 220px 80px 80px;
-      max-width: 1400px;
-      margin: 0 0 0 auto;
-      text-align: right;
-    }
-
-    .work-item {
-      display: block;
-      padding: 20px 0;
-      transition: color 0.2s ease, opacity 0.2s ease;
-    }
-    .work-item:hover {
-      color: var(--muted-hover);
-    }
-
-    .work-item__title {
-      font-size: clamp(56px, 14vw, 160px);
-      font-weight: 600;
-      letter-spacing: -0.04em;
-      line-height: 0.9;
-      margin: 0;
-    }
-
-    /* Hover: proyecto + año abajo a la izquierda (como contacto en home) */
-    .work-hover-info {
-      position: fixed;
-      bottom: 32px;
-      left: 32px;
-      z-index: 50;
-      font-size: 14px;
-      line-height: 1.45;
-      color: var(--muted);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-    }
-    .work-hover-info.is-visible {
-      opacity: 1;
-    }
-    .work-hover-info__project { font-weight: 600; color: var(--text-strong); }
-    .work-hover-info__year { color: var(--muted); }
-
-    /* Mobile optimizations */
-    @media (max-width: 768px) {
-      .navbar {
-        padding: 20px 20px;
-      }
-      .navbar .name {
-        font-size: 16px;
-      }
-      .nav-links {
-        gap: 20px;
-        font-size: 16px;
-      }
-      .work-list {
-        padding: 100px 16px 60px 16px;
-        text-align: left;
-      }
-      .work-item {
-        padding: 16px 0;
-      }
-      .work-item__title {
-        font-size: clamp(56px, 17vw, 104px);
-        line-height: 0.92;
-        text-wrap: balance;
-      }
-      .work-hover-info {
-        position: static;
-        opacity: 1;
-        padding: 20px;
-        margin-bottom: 20px;
-      }
-    }
-  </style>
+  <meta name="description" content="Selected work by Sebastian Hendel: Dune, Spotify, Carbo Culture, Tonscan and Lassie.">
+  <link rel="canonical" href="https://sebastianhendel.com/work">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/host-grotesk-latin-wght-normal.woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <meta property="og:title" content="Work | Sebastian Hendel">
+  <meta property="og:description" content="Selected work by Sebastian Hendel: Dune, Spotify, Carbo Culture, Tonscan and Lassie.">
+  <meta property="og:url" content="https://sebastianhendel.com/work">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://sebastianhendel.com/homepage/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
-<body class="light">
-
-  <nav class="navbar">
-    <a href="index.html" class="name">Sebastian Hendel</a>
-    <div class="nav-links">
-      <a href="work.html" class="active">Works</a>
-      <a href="index.html#about">About</a>
-    </div>
+<body class="work">
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html">Sebastian Hendel</a>
+    <ul>
+      <li><a href="work.html" aria-current="page">Work</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
   </nav>
 
-  <div class="work-hover-info" id="work-hover-info" aria-hidden="true">
-    <span class="work-hover-info__project" id="work-hover-project"></span><span class="work-hover-info__year" id="work-hover-year"></span>
-  </div>
-
-  <main class="work-list">
-    <a href="spotify.html" class="work-item" data-project="Secondary Layer Tool" data-year="2021">
-      <h2 class="work-item__title">Spotify</h2>
-    </a>
-    <a href="carbo-culture.html" class="work-item" data-project="Visual Identity + Website design" data-year="2023">
-      <h2 class="work-item__title">Carbo Culture</h2>
-    </a>
-    <a href="tonscan.html" class="work-item" data-project="Blockchain Explorer" data-year="2024">
-      <h2 class="work-item__title">Tonscan</h2>
-    </a>
-    <a href="dune.html" class="work-item" data-project="Visual Identity + Website design" data-year="2025">
-      <h2 class="work-item__title">Dune</h2>
-    </a>
+  <main id="main">
+    <h1 class="visually-hidden">Work</h1>
+    <div class="index">
+      <ul>
+        <li><a href="dune.html" data-tint="#f47a8f">
+          <img src="media/dune-charts.jpg" alt="" decoding="async">
+          <h2>Dune</h2><span>Brand identity and website</span><span class="year">2025</span>
+        </a></li>
+        <li><a href="spotify.html" data-tint="#b8ebbf">
+          <img src="media/spotify-photos.webp" alt="" decoding="async">
+          <h2>Spotify</h2><span>Image tool for content teams</span><span class="year">2021</span>
+        </a></li>
+        <li><a href="carbo-culture.html" data-tint="#bfca86">
+          <img src="media/carbo-shell.webp" alt="" decoding="async">
+          <h2>Carbo Culture</h2><span>Brand identity and website</span><span class="year">2023</span>
+        </a></li>
+        <li><a href="tonscan.html" data-tint="#cbd9f7">
+          <img src="media/tonscan-phone.webp" alt="" decoding="async">
+          <h2>Tonscan</h2><span>Blockchain explorer</span><span class="year">2024</span>
+        </a></li>
+        <li><a href="lassie.html" data-tint="#f7a427">
+          <img src="media/lassie-poppies.webp" alt="" decoding="async">
+          <h2>Lassie</h2><span>Brand and website</span><span class="year">2026</span>
+        </a></li>
+      </ul>
+    </div>
   </main>
 
-  <script>
-    (function () {
-      var hoverInfo = document.getElementById('work-hover-info');
-      var hoverProject = document.getElementById('work-hover-project');
-      var hoverYear = document.getElementById('work-hover-year');
-      var items = document.querySelectorAll('.work-item');
-      if (!hoverInfo || !hoverProject || !hoverYear) return;
-      items.forEach(function (el) {
-        el.addEventListener('mouseenter', function () {
-          hoverProject.textContent = el.getAttribute('data-project') + ', ';
-          hoverYear.textContent = el.getAttribute('data-year');
-          hoverInfo.classList.add('is-visible');
-          hoverInfo.setAttribute('aria-hidden', 'false');
-        });
-        el.addEventListener('mouseleave', function () {
-          hoverInfo.classList.remove('is-visible');
-          hoverInfo.setAttribute('aria-hidden', 'true');
-        });
-      });
-    })();
-  </script>
+  <footer class="foot" id="contact">
+    <a href="mailto:sebastianhendel@gmail.com">sebastianhendel@gmail.com</a>
+    <button type="button" data-copy="sebastianhendel@gmail.com" hidden>Copy email</button>
+    <div>
+      <a href="https://www.linkedin.com/in/sebastianhendel/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.instagram.com/sebastianhendel/" target="_blank" rel="noopener">Instagram</a>
+      <span>© 2026 Sebastian Hendel</span>
+    </div>
+  </footer>
+  <script src="site.js"></script>
 </body>
 </html>
