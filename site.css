@@ -66,6 +66,7 @@ img, video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .intro div { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px; font-size: clamp(19px, 1.6vw, 26px); line-height: 1.35; }
 .intro p { max-width: 31em; }
 .intro .link { font-weight: 500; }
+.intro .quick { display: flex; gap: 28px; }
 
 /* Home: work */
 .tiles { display: grid; grid-template-columns: repeat(12, 1fr); gap: 56px var(--gap); padding: 0 var(--pad); }
