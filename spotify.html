@@ -3,477 +3,71 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spotify | Sebastian Hendel</title>
+  <meta name="description" content="A tool that builds bespoke artwork from any content photo.">
+  <link rel="canonical" href="https://sebastianhendel.com/spotify">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <title>Spotify · Sebastian Hendel</title>
-  <meta name="description" content="A tool that helps Spotify generate bespoke secondary-layer assets from each content photo. Produced at Stink Studios.">
-  <meta property="og:title" content="Spotify · Sebastian Hendel">
-  <meta property="og:description" content="A tool that helps Spotify generate bespoke secondary-layer assets from each content photo. Produced at Stink Studios.">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/host-grotesk-latin-wght-normal.woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <meta property="og:title" content="Spotify | Sebastian Hendel">
+  <meta property="og:description" content="A tool that builds bespoke artwork from any content photo.">
   <meta property="og:url" content="https://sebastianhendel.com/spotify">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://sebastianhendel.com/homepage/spotify-16x9.png">
   <meta name="twitter:card" content="summary_large_image">
-  <style>
-    :root {
-      --bg: #0a0a0a;
-      --text: #f5f5f5;
-      --text-strong: #fff;
-      --muted: #999;
-      --muted-hover: #b0b0b0;
-      --border: #222;
-      --surface: #1a1a1a;
-    }
-    body.light {
-      --bg: #e8e6e4;
-      --text: #1a1a1a;
-      --text-strong: #0a0a0a;
-      --muted: #666;
-      --muted-hover: #333;
-      --border: #d2d0cd;
-      --surface: #dddcd9;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      min-height: 100vh;
-    }
-    a { color: inherit; text-decoration: none; }
-    a:hover { opacity: 0.85; }
-
-    /* Nav */
-    .navbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      padding: 32px 40px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--bg);
-    }
-    .navbar .name {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--text-strong);
-    }
-    .nav-links {
-      display: flex;
-      gap: 36px;
-      font-size: 18px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-    }
-    .nav-links a {
-      color: var(--text);
-      position: relative;
-      transition: color 0.2s ease;
-    }
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: -4px;
-      height: 2px;
-      background: currentColor;
-      width: 0;
-      transition: width 0.3s ease;
-    }
-    .nav-links a:hover { color: var(--muted-hover); }
-    .nav-links a:hover::after { width: 100%; }
-
-    /* Project Header */
-    .project-header {
-      min-height: 56vh;
-      display: flex;
-      align-items: center;
-      /* Align the title to the centered 1600px content column on wide screens
-         (matches the meta) instead of letting it drift to the viewport edge. */
-      padding: 0 max(40px, calc((100vw - 1600px) / 2 + 40px));
-      position: relative;
-    }
-    .project-header h1 {
-      font-size: clamp(64px, 12vw, 140px);
-      font-weight: 600;
-      letter-spacing: -0.04em;
-      line-height: 1;
-      margin: 0;
-      margin-top: 120px;
-      color: var(--text-strong);
-    }
-    .project-meta {
-      position: absolute;
-      right: max(40px, calc((100vw - 1600px) / 2 + 40px));
-      top: 50%;
-      transform: translateY(calc(-50% + 120px));
-      display: flex;
-      gap: 40px;
-    }
-    .project-meta-item {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      text-align: left;
-    }
-    .project-meta-label {
-      font-size: 14px;
-      color: var(--text-strong);
-      font-weight: 500;
-    }
-    .project-meta-value {
-      font-size: 14px;
-      color: var(--muted);
-      font-weight: 400;
-    }
-
-    /* Content sections */
-    .project-content {
-      max-width: 1600px;
-      margin: 0 auto;
-      padding: 0 40px 120px;
-    }
-
-    /* Image containers */
-    .project-image {
-      width: 100%;
-      margin: 0 0 80px 0;
-      border-radius: 0;
-      overflow: hidden;
-      background: var(--surface);
-    }
-    .project-image:last-child {
-      margin-bottom: 0;
-    }
-    .project-image img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-    .project-image-placeholder {
-      width: 100%;
-      aspect-ratio: 16/9;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 400;
-    }
-    .project-image.hero {
-      aspect-ratio: 21/9;
-    }
-    /* Image is 16/9; cover-fill the 16/10 box so no grey strip shows below it. */
-    .project-image.hero img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .project-image.full {
-      aspect-ratio: 21/9;
-    }
-    .project-image.full-uncropped {
-      overflow: visible;
-    }
-    .project-image.full-uncropped img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    /* Project info module */
-    .project-info-module {
-      display: grid;
-      grid-template-columns: minmax(0, 260px) 1fr;
-      gap: 60px 80px;
-      margin-bottom: 80px;
-      align-items: start;
-    }
-    .project-info-left {
-      display: flex;
-      flex-direction: column;
-      gap: 32px;
-      max-width: 260px;
-    }
-    .project-info-meta-row {
-      display: flex;
-      flex-direction: column;
-      gap: 32px;
-    }
-    .project-info-meta-item {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      text-align: left;
-    }
-    .project-info-meta-item .label {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--text-strong);
-    }
-    .project-info-meta-item .value {
-      font-size: 14px;
-      font-weight: 400;
-      color: var(--muted);
-      max-width: none;
-    }
-    .project-info-spacer {
-      min-height: 5em;
-    }
-    .project-info-right {
-      justify-self: end;
-      width: 100%;
-      max-width: 620px;
-      margin-right: 0;
-    }
-    .project-info-right h2 {
-      font-size: clamp(28px, 4vw, 40px);
-      font-weight: 500;
-      letter-spacing: -0.03em;
-      line-height: 1.2;
-      margin: 0 0 24px;
-      color: var(--text-strong);
-    }
-    .project-info-right p {
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 1.6;
-      margin: 0 0 16px;
-      color: var(--text-strong);
-    }
-    .project-info-right p:last-child {
-      margin-bottom: 0;
-    }
-    /* Spotify case study: tight block, prose, regular weight */
-    .project-info-module--tight {
-      gap: 48px 80px;
-      margin-bottom: 56px;
-    }
-    .project-info-module--tight .project-info-spacer {
-      min-height: 2em;
-    }
-    .project-info-module--tight .project-info-right h2 {
-      font-size: clamp(26px, 3.5vw, 36px);
-      font-weight: 400;
-      letter-spacing: -0.03em;
-      line-height: 1.12;
-      margin: 0 0 24px;
-    }
-    .project-info-module--tight .project-info-right p {
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 1.5;
-      margin: 0 0 12px;
-      color: var(--text-strong);
-    }
-    .project-info-module--tight .project-info-right p:last-child {
-      margin-bottom: 0;
-    }
-    @media (max-width: 768px) {
-      .project-info-module {
-        grid-template-columns: 1fr;
-        gap: 40px;
-        margin-bottom: 60px;
-      }
-      .project-info-right {
-        width: auto;
-        max-width: 100%;
-        margin-right: 0;
-        min-width: 0;
-      }
-    }
-
-    /* Two column layout for some sections */
-    .two-column {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-      margin: 0 0 80px 0;
-    }
-    .two-column .project-image {
-      margin: 0;
-    }
-    @media (max-width: 768px) {
-      .two-column {
-        grid-template-columns: 1fr;
-        gap: 80px;
-      }
-    }
-
-    /* Footer navigation */
-    .project-footer {
-      padding: 120px 40px 80px;
-      max-width: 1600px;
-      margin: 0 auto;
-    }
-    .next-project {
-      display: inline-block;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--muted);
-      margin-bottom: 16px;
-      font-weight: 600;
-    }
-    .next-project-link {
-      font-size: clamp(40px, 6vw, 72px);
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      color: var(--text-strong);
-      transition: color 0.2s ease;
-    }
-    .next-project-link:hover {
-      color: var(--muted-hover);
-    }
-
-    footer {
-      padding: 48px 40px;
-      font-size: 14px;
-      opacity: 0.6;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 24px;
-      max-width: 1600px;
-      margin: 0 auto;
-    }
-    footer a { text-decoration: underline; text-underline-offset: 4px; }
-
-    /* Mobile optimizations */
-    @media (max-width: 768px) {
-      .navbar {
-        padding: 20px 20px;
-      }
-      .navbar .name {
-        font-size: 16px;
-      }
-      .nav-links {
-        gap: 20px;
-        font-size: 16px;
-      }
-      .project-header {
-        min-height: auto;
-        padding: 100px 20px 40px;
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .project-header h1 {
-        font-size: clamp(48px, 12vw, 80px);
-        margin-top: 0;
-      }
-      .project-meta {
-        position: static;
-        transform: none;
-        margin-top: 40px;
-        flex-direction: column;
-        gap: 24px;
-      }
-      .project-content {
-        padding: 40px 20px 80px;
-      }
-      .two-column {
-        gap: 40px;
-      }
-      .project-footer {
-        padding: 80px 20px 60px;
-      }
-      .next-project-link {
-        font-size: clamp(32px, 8vw, 48px);
-      }
-      footer {
-        padding: 40px 20px;
-      }
-    }
-  </style>
 </head>
-<body class="light">
-
-  <nav class="navbar">
-    <a href="index.html" class="name">Sebastian Hendel</a>
-    <div class="nav-links">
-      <a href="work.html">Works</a>
-      <a href="index.html#about">About</a>
-    </div>
+<body class="case" style="--tint: var(--spotify)">
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html">Sebastian Hendel</a>
+    <ul>
+      <li><a href="work.html">Work</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
   </nav>
 
-  <header class="project-header">
-    <h1>Spotify</h1>
-    <div class="project-meta">
-      <div class="project-meta-item">
-        <span class="project-meta-label">Studio</span>
-        <span class="project-meta-value">Stink Studios</span>
-      </div>
-      <div class="project-meta-item">
-        <span class="project-meta-label">Year</span>
-        <span class="project-meta-value">2021</span>
-      </div>
-      <div class="project-meta-item">
-        <span class="project-meta-label">Role</span>
-        <span class="project-meta-value">Senior Producer</span>
-      </div>
-    </div>
-  </header>
+  <main id="main">
+    <header class="case-head">
+      <h1>Spotify</h1>
+      <p>A tool that builds bespoke artwork from any content photo.</p>
+      <dl class="facts"><dt>Year</dt><dd>2021</dd><dt>Role</dt><dd>Senior Producer</dd><dt>Studio</dt><dd>Stink Studios</dd></dl>
+    </header>
 
-  <main class="project-content">
-
-    <div class="project-image hero">
-      <img src="Spotify/Frame%2018.png" alt="Spotify project hero">
+    <div class="case-media">
+      <figure class="hero-media" style="view-transition-name: spotify"><img src="media/spotify-home.webp" alt="Spotify Secondary Layer Tool, start screen" decoding="async"></figure>
     </div>
 
-    <div class="project-info-module project-info-module--tight">
-      <div class="project-info-left">
-        <div class="project-info-meta-row">
-          <div class="project-info-meta-item">
-            <span class="label">Project</span>
-            <span class="value">Secondary Layer Tool<br>2021</span>
-          </div>
-          <div class="project-info-meta-item">
-            <span class="label">Work</span>
-            <span class="value">Production, delivery, cross-team coordination</span>
-          </div>
-        </div>
-        <div class="project-info-meta-item">
-          <span class="label">Team</span>
-          <span class="value">Design, Engineering, Product (Stink + Spotify)</span>
-        </div>
+    <section class="story">
+      <h2>One tool for every team and vendor</h2>
+      <div>
+        <p>Spotify needed secondary-layer assets generated from each photo and tailored to the image, instead of one overlay for everything.</p>
+        <p>It had to look good and explain itself, so vendors could use it without a handover.</p>
+        <p>We went from wireframes and a few gradient tests to a finished product, delivered on time.</p>
       </div>
-      <div class="project-info-right">
-        <h2>Helping Spotify scale tools<br>for cross-team collaboration</h2>
-        <p>The brief was to build a tool that could generate bespoke secondary-layer assets from each content photo, tailored to the image, not a one-size-fits-all overlay.</p>
-        <p>It had to be sexy and functional: strong visually, straightforward to use, and self-explanatory for third parties and vendors so handoffs stayed simple.</p>
-        <p>We started from wireframes and a light direction (explore a few gradients, try a pattern) and iterated into something shippable. The result was a polished, practical product, delivered on time.</p>
-      </div>
+    </section>
+
+    <div class="case-media gallery">
+      <figure class="span"><img src="media/spotify-editor.webp" alt="Gradient editor with colour, scale and grain controls" loading="lazy" decoding="async"></figure>
+      <figure><img src="media/spotify-flow.webp" alt="The four steps: image input, layer selection, gradient editor, export" loading="lazy" decoding="async"></figure>
+      <figure><img src="media/spotify-outputs.webp" alt="Gradient and pattern results for three photos" loading="lazy" decoding="async"></figure>
     </div>
 
-    <div class="two-column">
-      <div class="project-image">
-        <img src="Spotify/Frame%2019.png" alt="Spotify project detail">
-      </div>
-      <div class="project-image">
-        <img src="Spotify/Frame%2020.png" alt="Spotify project detail">
-      </div>
-    </div>
-
-    <div class="project-image full-uncropped">
-      <img src="Spotify/Frame%2021.png" alt="Spotify project showcase">
-    </div>
-
+    <a class="next" href="tonscan.html" style="--next: var(--tonscan)">
+      <span>Next</span>
+      <strong>Tonscan <i aria-hidden="true">→</i></strong>
+    </a>
   </main>
 
-  <div class="project-footer">
-    <span class="next-project">Next Project</span><br>
-    <a href="carbo-culture.html" class="next-project-link">Carbo Culture →</a>
-  </div>
-
-  <footer>
-    <span>© 2026 Sebastian Hendel</span>
-    <a href="mailto:sebastianhendel@gmail.com">Contact</a>
+  <footer class="foot" id="contact">
+    <a class="mail" href="mailto:sebastianhendel@gmail.com">sebastianhendel@gmail.com</a>
+    <div>
+      <button type="button" data-copy="sebastianhendel@gmail.com" hidden>Copy email</button>
+      <a href="https://www.linkedin.com/in/sebastianhendel/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.instagram.com/sebastianhendel/" target="_blank" rel="noopener">Instagram</a>
+      <span>© 2026 Sebastian Hendel</span>
+    </div>
   </footer>
-
+  <script src="site.js"></script>
 </body>
 </html>

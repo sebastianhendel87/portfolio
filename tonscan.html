@@ -3,665 +3,73 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <title>Tonscan | Sebastian Hendel</title>
-  <meta name="description" content="A more accessible explorer for the TON blockchain. Product managed at Bakken &amp; Bæck.">
+  <meta name="description" content="An explorer that makes the TON blockchain readable.">
+  <link rel="canonical" href="https://sebastianhendel.com/tonscan">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/host-grotesk-latin-wght-normal.woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
   <meta property="og:title" content="Tonscan | Sebastian Hendel">
-  <meta property="og:description" content="A more accessible explorer for the TON blockchain. Product managed at Bakken &amp; Bæck.">
+  <meta property="og:description" content="An explorer that makes the TON blockchain readable.">
   <meta property="og:url" content="https://sebastianhendel.com/tonscan">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://sebastianhendel.com/homepage/tonscan-16x9.png">
   <meta name="twitter:card" content="summary_large_image">
-  <style>
-    :root {
-      --bg: #0a0a0a;
-      --text: #f5f5f5;
-      --text-strong: #fff;
-      --muted: #999;
-      --muted-hover: #b0b0b0;
-      --border: #222;
-      --surface: #1a1a1a;
-    }
-    body.light {
-      --bg: #e8e6e4;
-      --text: #1a1a1a;
-      --text-strong: #0a0a0a;
-      --muted: #666;
-      --muted-hover: #333;
-      --border: #d2d0cd;
-      --surface: #dddcd9;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      min-height: 100vh;
-    }
-    a { color: inherit; text-decoration: none; }
-    a:hover { opacity: 0.85; }
-
-    /* Nav */
-    .navbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      padding: 32px 40px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--bg);
-    }
-    .navbar .name {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--text-strong);
-    }
-    .nav-links {
-      display: flex;
-      gap: 36px;
-      font-size: 18px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-    }
-    .nav-links a {
-      color: var(--text);
-      position: relative;
-      transition: color 0.2s ease;
-    }
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: -4px;
-      height: 2px;
-      background: currentColor;
-      width: 0;
-      transition: width 0.3s ease;
-    }
-    .nav-links a:hover { color: var(--muted-hover); }
-    .nav-links a:hover::after { width: 100%; }
-
-    /* Project Header — mismo ritmo que spotify.html / carbo-culture.html */
-    .project-header {
-      min-height: 56vh;
-      display: flex;
-      align-items: center;
-      /* Align the title to the centered 1600px content column on wide screens
-         (matches the meta) instead of letting it drift to the viewport edge. */
-      padding: 0 max(40px, calc((100vw - 1600px) / 2 + 40px));
-      position: relative;
-    }
-    .project-header h1 {
-      font-size: clamp(64px, 12vw, 140px);
-      font-weight: 600;
-      letter-spacing: -0.04em;
-      line-height: 1;
-      margin: 0;
-      margin-top: 120px;
-      color: var(--text-strong);
-    }
-    .project-meta {
-      position: absolute;
-      right: max(40px, calc((100vw - 1600px) / 2 + 40px));
-      top: 50%;
-      transform: translateY(calc(-50% + 120px));
-      display: flex;
-      gap: 40px;
-    }
-    .project-meta-item {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      text-align: left;
-    }
-    .project-meta-label {
-      font-size: 14px;
-      color: var(--text-strong);
-      font-weight: 500;
-    }
-    .project-meta-value {
-      font-size: 14px;
-      color: var(--muted);
-      font-weight: 400;
-    }
-
-    /* Content sections */
-    .project-content {
-      max-width: 1600px;
-      margin: 0 auto;
-      padding: 0 40px 120px;
-    }
-
-    /* Image containers */
-    .project-image {
-      width: 100%;
-      margin: 0 0 80px 0;
-      border-radius: 0;
-      overflow: hidden;
-      background: var(--surface);
-    }
-    .project-image:last-child {
-      margin-bottom: 0;
-    }
-    .project-image img,
-    .project-image video {
-      width: 100%;
-      height: auto;
-      display: block;
-      vertical-align: bottom;
-    }
-    .project-image.full:has(img),
-    .project-image.full:has(video) {
-      aspect-ratio: auto;
-    }
-    .project-image-placeholder {
-      width: 100%;
-      aspect-ratio: 16/9;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 400;
-    }
-    .project-image.hero {
-      aspect-ratio: 21/9;
-    }
-    /* Image is 3:2; cover-fill the 16/10 box so it isn't clipped unevenly at the bottom. */
-    .project-image.hero img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .project-image.full {
-      aspect-ratio: 21/9;
-    }
-
-    /*
-      Paired media rows: dedicated classes so generic `.project-image img { height:auto }`
-      never fights equal-size tiles.
-    */
-    .media-row {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 40px;
-      margin: 0 0 40px 0;
-      align-items: stretch;
-    }
-    @media (max-width: 768px) {
-      .media-row {
-        grid-template-columns: 1fr;
-        gap: 40px;
-      }
-    }
-
-    .media-tile {
-      position: relative;
-      min-width: 0;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-      background: var(--bg);
-      line-height: 0;
-    }
-    .media-tile img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      border: 0;
-      outline: none;
-      display: block;
-    }
-    /* Per-tile crop tweaks */
-    .media-tile--nav img {
-      object-position: top center;
-    }
-    /* UI screens: fill the tile so both sides match height */
-    .media-tile--contain { background: #fff; }
-    /*
-      Some UI exports (or browser scaling) can show a 1px hairline at the right edge.
-      Mask it deterministically with a tiny overlay matching the tile background.
-    */
-    .media-tile--contain::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 2px;
-      height: 100%;
-      background: #fff;
-      pointer-events: none;
-    }
-    .media-tile--contain img {
-      object-fit: contain;
-      object-position: center;
-      /*
-        Fix occasional 1px “hairline” at the container edge (subpixel scaling / antialias).
-        We slightly overscan the rendered image inside the clipped tile.
-      */
-      transform: scale(1.008);
-      transform-origin: center;
-      backface-visibility: hidden;
-    }
-    /* Keep top bar/logo visible on both */
-    /* Fine-tuned horizontal framing to avoid cropping key UI labels */
-    .media-tile--account img {
-      object-fit: contain;
-      object-position: center top;
-    }
-    .media-tile--validation img { object-position: 74% top; }
-
-    /* Video: overscale + clip inside inner box to hide baked-in edge lines / WebKit hairlines */
-    .media-tile__inner {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      background: var(--bg);
-    }
-    /* Deterministically cover any 1px right-edge hairline in the video frames */
-    .media-tile__inner::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 3px;
-      height: 100%;
-      background: var(--bg);
-      pointer-events: none;
-      z-index: 2;
-    }
-    .media-tile--video video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      border: 0;
-      outline: none;
-      display: block;
-      background: #000;
-      /* Slight overscan + tiny right shift to kill encoded edge lines */
-      transform: translateX(0.5px) scale(1.02);
-      transform-origin: center;
-      will-change: transform;
-      backface-visibility: hidden;
-    }
-
-    /* Mobile-only stills: show video poster instead of video at narrow widths. */
-    .media-tile--video .mobile-still { display: none; }
-    @media (max-width: 768px) {
-      .media-tile--video video { display: none; }
-      .media-tile--video .mobile-still { display: block; }
-    }
-
-    /* Project info module — igual que spotify.html */
-    .project-info-module {
-      display: grid;
-      grid-template-columns: minmax(0, 260px) 1fr;
-      gap: 60px 80px;
-      margin-bottom: 80px;
-      align-items: start;
-    }
-    .project-info-left {
-      display: flex;
-      flex-direction: column;
-      gap: 32px;
-      max-width: 260px;
-    }
-    .project-info-meta-row {
-      display: flex;
-      flex-direction: column;
-      gap: 32px;
-    }
-    .project-info-meta-item {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      text-align: left;
-    }
-    .project-info-meta-item .label {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--text-strong);
-    }
-    .project-info-meta-item .value {
-      font-size: 14px;
-      font-weight: 400;
-      color: var(--muted);
-      max-width: none;
-    }
-    .project-info-spacer {
-      min-height: 5em;
-    }
-    .project-info-right {
-      justify-self: end;
-      width: 100%;
-      max-width: 620px;
-      margin-right: 0;
-    }
-    .project-info-right h2 {
-      font-size: clamp(28px, 4vw, 40px);
-      font-weight: 500;
-      letter-spacing: -0.03em;
-      line-height: 1.2;
-      margin: 0 0 24px;
-      color: var(--text-strong);
-    }
-    .project-info-right p {
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 1.6;
-      margin: 0 0 16px;
-      color: var(--text-strong);
-    }
-    .project-info-right p:last-child {
-      margin-bottom: 0;
-    }
-    .project-info-module--tight {
-      gap: 48px 80px;
-      margin-bottom: 56px;
-    }
-    .project-info-module--tight .project-info-spacer {
-      min-height: 2em;
-    }
-    .project-info-module--tight .project-info-right h2 {
-      font-size: clamp(26px, 3.5vw, 36px);
-      font-weight: 400;
-      letter-spacing: -0.03em;
-      line-height: 1.12;
-      margin: 0 0 24px;
-    }
-    .project-info-module--tight .project-info-right p {
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 1.5;
-      margin: 0 0 12px;
-      color: var(--text-strong);
-    }
-    .project-info-module--tight .project-info-right p:last-child {
-      margin-bottom: 0;
-    }
-    @media (max-width: 768px) {
-      .project-info-module {
-        grid-template-columns: 1fr;
-        gap: 40px;
-        margin-bottom: 60px;
-      }
-      .project-info-right {
-        width: auto;
-        max-width: 100%;
-        margin-right: 0;
-        min-width: 0;
-      }
-    }
-
-    .project-footer {
-      padding: 120px 40px 80px;
-      max-width: 1600px;
-      margin: 0 auto;
-    }
-    .next-project {
-      display: inline-block;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--muted);
-      margin-bottom: 16px;
-      font-weight: 600;
-    }
-    .next-project-link {
-      font-size: clamp(40px, 6vw, 72px);
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      color: var(--text-strong);
-      transition: color 0.2s ease;
-    }
-    .next-project-link:hover {
-      color: var(--muted-hover);
-    }
-
-    footer {
-      padding: 48px 40px;
-      font-size: 14px;
-      opacity: 0.6;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 24px;
-      max-width: 1600px;
-      margin: 0 auto;
-    }
-    footer a { text-decoration: underline; text-underline-offset: 4px; }
-
-    /* Mobile optimizations */
-    @media (max-width: 768px) {
-      .navbar {
-        padding: 20px 20px;
-      }
-      .navbar .name {
-        font-size: 16px;
-      }
-      .nav-links {
-        gap: 20px;
-        font-size: 16px;
-      }
-      .project-header {
-        min-height: auto;
-        padding: 100px 20px 40px;
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .project-header h1 {
-        font-size: clamp(48px, 12vw, 80px);
-        margin-top: 0;
-      }
-      .project-meta {
-        position: static;
-        transform: none;
-        margin-top: 40px;
-        flex-direction: column;
-        gap: 24px;
-      }
-      .project-content {
-        padding: 40px 20px 80px;
-      }
-      .two-column {
-        gap: 40px;
-      }
-      .project-footer {
-        padding: 80px 20px 60px;
-      }
-      .next-project-link {
-        font-size: clamp(32px, 8vw, 48px);
-      }
-      footer {
-        padding: 40px 20px;
-      }
-    }
-  </style>
 </head>
-<body class="light">
-
-  <nav class="navbar">
-    <a href="index.html" class="name">Sebastian Hendel</a>
-    <div class="nav-links">
-      <a href="work.html">Works</a>
-      <a href="index.html#about">About</a>
-    </div>
+<body class="case" style="--tint: var(--tonscan)">
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html">Sebastian Hendel</a>
+    <ul>
+      <li><a href="work.html">Work</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
   </nav>
 
-  <header class="project-header">
-    <h1>Tonscan</h1>
-    <div class="project-meta">
-      <div class="project-meta-item">
-        <span class="project-meta-label">Studio</span>
-        <span class="project-meta-value">Bakken &amp; Bæck</span>
-      </div>
-      <div class="project-meta-item">
-        <span class="project-meta-label">Year</span>
-        <span class="project-meta-value">2024</span>
-      </div>
-      <div class="project-meta-item">
-        <span class="project-meta-label">Role</span>
-        <span class="project-meta-value">Senior Product Manager</span>
-      </div>
-    </div>
-  </header>
+  <main id="main">
+    <header class="case-head">
+      <h1>Tonscan</h1>
+      <p>An explorer that makes the TON blockchain readable.</p>
+      <dl class="facts"><dt>Year</dt><dd>2024</dd><dt>Role</dt><dd>Senior Product Manager</dd><dt>Studio</dt><dd>Bakken &amp; Bæck</dd></dl>
+    </header>
 
-  <main class="project-content">
-
-    <div class="project-image hero">
-      <img src="tonscan/Tonscan%20mock-up%201.webp" alt="Tonscan hero mock-up">
+    <div class="case-media">
+      <figure class="hero-media" style="view-transition-name: tonscan"><img src="media/tonscan-phone.webp" alt="Tonscan transactions chart on a phone" decoding="async"></figure>
     </div>
 
-    <div class="project-info-module project-info-module--tight">
-      <div class="project-info-left">
-        <div class="project-info-meta-row">
-          <div class="project-info-meta-item">
-            <span class="label">Project</span>
-            <span class="value">Blockchain Explorer<br>2024</span>
-          </div>
-          <div class="project-info-meta-item">
-            <span class="label">Work</span>
-            <span class="value">Product management, delivery, cross-team coordination</span>
-          </div>
-        </div>
-        <div class="project-info-meta-item">
-          <span class="label">Team</span>
-          <span class="value">Design, Engineering, Product (B&amp;B + Tonscan)</span>
-        </div>
+    <section class="story">
+      <h2>Quick answers first, full depth underneath</h2>
+      <div>
+        <p>TON was growing faster than its tools. The job was to make low-level blockchain data easy to read without taking anything away from advanced users.</p>
+        <p>We designed Tonscan as a system that serves both a quick lookup and a long investigation.</p>
+        <p>Behind it, a custom indexer processes millions of daily transactions in real time.</p>
       </div>
-      <div class="project-info-right">
-        <h2>Building a more accessible explorer for the TON blockchain.</h2>
-        <p>We created Tonscan to support a fast-growing TON ecosystem as it scaled beyond early adopters.</p>
-        <p>As TON gained traction, its tools struggled to keep up. The challenge was to make complex, low-level blockchain data intuitive, without losing the depth required by more advanced users.</p>
-        <p>We approached Tonscan as a system rather than a flow, shaping a flexible structure that supports multiple intents, from quick lookups to deeper exploration.</p>
-        <p>Under the hood, a custom indexer and data pipeline process millions of daily transactions in real time, turning raw blockchain data into structured, queryable information.</p>
-        <p>The result is a fast, scalable explorer that makes TON easier to understand, navigate, and trust, helping open the ecosystem to a broader audience.</p>
-      </div>
+    </section>
+
+    <div class="case-media gallery">
+      <figure class="span"><img src="media/tonscan-laptop.webp" alt="Tonscan home page on a laptop" loading="lazy" decoding="async"></figure>
+      <figure class="contain"><img src="media/tonscan-account.webp" alt="Account page with balance chart, tokens and collectables" loading="lazy" decoding="async"></figure>
+      <figure class="contain"><img src="media/tonscan-validation.webp" alt="Validation timeline chart" loading="lazy" decoding="async"></figure>
+      <figure class="trim"><video src="tonscan/tonscan-video-1.mp4" poster="tonscan/tonscan-video-1-poster.jpg" muted loop playsinline preload="none" aria-label="Transaction sequence diagram"></video></figure>
+      <figure class="trim"><video src="tonscan/tonscan-video-2.mp4" poster="tonscan/tonscan-video-2-poster.jpg" muted loop playsinline preload="none" aria-label="Validation timeline interaction"></video></figure>
     </div>
 
-    <div class="media-row">
-      <div class="media-tile media-tile--contain media-tile--account">
-        <img src="tonscan/account.png" alt="Tonscan account view">
-      </div>
-      <div class="media-tile media-tile--nav media-tile--contain media-tile--validation">
-        <img src="tonscan/Validation%20light%20mode.png" alt="Tonscan validation timeline (light mode)">
-      </div>
-    </div>
-
-    <div class="media-row">
-      <div class="media-tile media-tile--video">
-        <div class="media-tile__inner">
-          <video src="tonscan/tonscan-video-1.mp4" poster="tonscan/tonscan-video-1-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
-          <img class="mobile-still" src="tonscan/tonscan-video-1-poster.jpg" alt="Tonscan: video 1">
-        </div>
-      </div>
-      <div class="media-tile media-tile--video">
-        <div class="media-tile__inner">
-          <video src="tonscan/tonscan-video-2.mp4" poster="tonscan/tonscan-video-2-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
-          <img class="mobile-still" src="tonscan/tonscan-video-2-poster.jpg" alt="Tonscan: video 2">
-        </div>
-      </div>
-    </div>
-
-    <div class="project-image project-image--embed">
-      <img src="tonscan/Tonscan%20mock-up%202.webp" alt="Tonscan mock-up 2">
-    </div>
-
+    <a class="next" href="carbo-culture.html" style="--next: var(--carbo)">
+      <span>Next</span>
+      <strong>Carbo Culture <i aria-hidden="true">→</i></strong>
+    </a>
   </main>
 
-  <div class="project-footer">
-    <span class="next-project">Next Project</span><br>
-    <a href="dune.html" class="next-project-link">Dune →</a>
-  </div>
-
-  <footer>
-    <span>© 2026 Sebastian Hendel</span>
-    <a href="mailto:sebastianhendel@gmail.com">Contact</a>
+  <footer class="foot" id="contact">
+    <a class="mail" href="mailto:sebastianhendel@gmail.com">sebastianhendel@gmail.com</a>
+    <div>
+      <button type="button" data-copy="sebastianhendel@gmail.com" hidden>Copy email</button>
+      <a href="https://www.linkedin.com/in/sebastianhendel/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.instagram.com/sebastianhendel/" target="_blank" rel="noopener">Instagram</a>
+      <span>© 2026 Sebastian Hendel</span>
+    </div>
   </footer>
-
-  <script>
-    /* Play videos on viewport intersect so Safari / iOS / low-power mode don't leave them paused as black rectangles. */
-    (function () {
-      if (!('IntersectionObserver' in window)) return;
-      /* Mobile shows static poster stills; drop the video sources so they never download. */
-      if (window.matchMedia('(max-width: 768px)').matches) {
-        document.querySelectorAll('.media-tile--video video').forEach(function (v) {
-          v.pause();
-          v.removeAttribute('src');
-          v.load();
-        });
-        return;
-      }
-      var prefersReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var videos = Array.prototype.slice.call(document.querySelectorAll('video'));
-      if (!videos.length) return;
-      if (prefersReduce) {
-        videos.forEach(function (v) { try { v.pause(); } catch (e) {} });
-        return;
-      }
-      function tryPlay(v) {
-        try {
-          /* iOS only autoplays when muted is set as a JS property, not just the HTML attribute. */
-          v.muted = true;
-          v.playsInline = true;
-          var p = v.play();
-          if (p && typeof p.catch === 'function') {
-            p.catch(function () {
-              v.addEventListener('loadeddata', function onReady() {
-                v.removeEventListener('loadeddata', onReady);
-                v.play().catch(function () {});
-              }, { once: true });
-              if (v.preload !== 'auto') {
-                try { v.load(); } catch (e) {}
-              }
-            });
-          }
-        } catch (e) {}
-      }
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          var v = entry.target;
-          if (entry.isIntersecting) {
-            tryPlay(v);
-          } else {
-            try { v.pause(); } catch (e) {}
-          }
-        });
-      }, { threshold: 0.25 });
-      videos.forEach(function (v) { io.observe(v); });
-      /* Low Power Mode / strict autoplay blocks muted autoplay; start in-view videos on the first user gesture. */
-      function kickInView() {
-        var vh = window.innerHeight || document.documentElement.clientHeight;
-        videos.forEach(function (v) {
-          var r = v.getBoundingClientRect();
-          if (r.bottom > 0 && r.top < vh) tryPlay(v);
-        });
-      }
-      ['touchstart', 'pointerdown', 'click'].forEach(function (evt) {
-        window.addEventListener(evt, kickInView, { once: true, passive: true });
-      });
-    })();
-
-    window.addEventListener('pagehide', function (ev) {
-      if (ev.persisted) return;
-      document.querySelectorAll('video').forEach(function (v) {
-        v.pause();
-        v.removeAttribute('src');
-        v.load();
-      });
-    });
-  </script>
-
+  <script src="site.js"></script>
 </body>
 </html>

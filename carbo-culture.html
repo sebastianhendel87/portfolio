@@ -3,693 +3,75 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carbo Culture | Sebastian Hendel</title>
+  <meta name="description" content="A brand and website that make carbon removal tangible.">
+  <link rel="canonical" href="https://sebastianhendel.com/carbo-culture">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <title>Carbo Culture - Sebastian Hendel</title>
-  <meta name="description" content="A new brand identity and website that make carbon removal tangible. Product managed at Bakken &amp; Bæck.">
-  <meta property="og:title" content="Carbo Culture - Sebastian Hendel">
-  <meta property="og:description" content="A new brand identity and website that make carbon removal tangible. Product managed at Bakken &amp; Bæck.">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/host-grotesk-latin-wght-normal.woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <meta property="og:title" content="Carbo Culture | Sebastian Hendel">
+  <meta property="og:description" content="A brand and website that make carbon removal tangible.">
   <meta property="og:url" content="https://sebastianhendel.com/carbo-culture">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://sebastianhendel.com/homepage/carbo-culture-16x9-poster.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <style>
-    :root {
-      --bg: #0a0a0a;
-      --text: #f5f5f5;
-      --text-strong: #fff;
-      --muted: #999;
-      --muted-hover: #b0b0b0;
-      --border: #222;
-      --surface: #1a1a1a;
-    }
-    body.light {
-      --bg: #e8e6e4;
-      --text: #1a1a1a;
-      --text-strong: #0a0a0a;
-      --muted: #666;
-      --muted-hover: #333;
-      --border: #d2d0cd;
-      --surface: #dddcd9;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      min-height: 100vh;
-    }
-    a { color: inherit; text-decoration: none; }
-    a:hover { opacity: 0.85; }
-
-    /* Nav */
-    .navbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      padding: 32px 40px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--bg);
-    }
-    .navbar .name {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--text-strong);
-    }
-    .nav-links {
-      display: flex;
-      gap: 36px;
-      font-size: 18px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-    }
-    .nav-links a {
-      color: var(--text);
-      position: relative;
-      transition: color 0.2s ease;
-    }
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: -4px;
-      height: 2px;
-      background: currentColor;
-      width: 0;
-      transition: width 0.3s ease;
-    }
-    .nav-links a:hover { color: var(--muted-hover); }
-    .nav-links a:hover::after { width: 100%; }
-
-    /* Project Header - same layout as spotify.html */
-    .project-header {
-      min-height: 56vh;
-      display: flex;
-      align-items: center;
-      /* Align the title to the centered 1600px content column on wide screens
-         (matches the meta) instead of letting it drift to the viewport edge. */
-      padding: 0 max(40px, calc((100vw - 1600px) / 2 + 40px));
-      position: relative;
-    }
-    .project-header h1 {
-      font-size: clamp(64px, 12vw, 140px);
-      font-weight: 600;
-      letter-spacing: -0.04em;
-      line-height: 1;
-      margin: 0;
-      margin-top: 120px;
-      color: var(--text-strong);
-    }
-    .project-meta {
-      position: absolute;
-      right: max(40px, calc((100vw - 1600px) / 2 + 40px));
-      top: 50%;
-      transform: translateY(calc(-50% + 120px));
-      display: flex;
-      gap: 40px;
-    }
-
-    /* Hero video - same box as Spotify .project-image.hero (16/10), video fills with cover */
-    .project-image.hero.hero--video {
-      position: relative;
-      background: #0a0a0a;
-      overflow: hidden;
-    }
-    .project-image.hero.hero--video video,
-    .project-image.hero.hero--video > img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-    }
-
-    /* Vídeos fuera del hero: caja fija + cover (evita bandas grises / negros rotos) */
-    .project-image.project-image--embed {
-      position: relative;
-      aspect-ratio: 16 / 9;
-      background: #0a0a0a;
-      overflow: hidden;
-    }
-    .project-image.project-image--embed video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-    }
-
-    /* Mobile-only stills: show static image instead of video at narrow widths. */
-    #carbo-hero-video .mobile-still,
-    #carbo-video-nature .mobile-still,
-    #carbo-video-live-action .mobile-still { display: none; }
-    .project-image.project-image--embed .mobile-still {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-    }
-    @media (max-width: 768px) {
-      #carbo-hero-video video,
-      #carbo-video-nature video,
-      #carbo-video-live-action video { display: none; }
-      #carbo-hero-video .mobile-still,
-      #carbo-video-nature .mobile-still,
-      #carbo-video-live-action .mobile-still { display: block; }
-    }
-    .project-meta-item {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      text-align: left;
-    }
-    .project-meta-label {
-      font-size: 14px;
-      color: var(--text-strong);
-      font-weight: 500;
-    }
-    .project-meta-value {
-      font-size: 14px;
-      color: var(--muted);
-      font-weight: 400;
-    }
-
-    /* Content sections - same as spotify.html */
-    .project-content {
-      max-width: 1600px;
-      margin: 0 auto;
-      padding: 0 40px 120px;
-    }
-
-    /* Image containers */
-    .project-image {
-      width: 100%;
-      margin: 0 0 80px 0;
-      border-radius: 0;
-      overflow: hidden;
-      background: var(--surface);
-    }
-    .project-image:last-child {
-      margin-bottom: 0;
-    }
-    .project-image img,
-    .project-image video {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-    .project-image.full:has(img),
-    .project-image.full:has(video) {
-      aspect-ratio: auto;
-    }
-    .project-image-placeholder {
-      width: 100%;
-      aspect-ratio: 16/9;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 400;
-    }
-    .project-image.hero {
-      aspect-ratio: 21/9;
-    }
-    .project-image.full {
-      aspect-ratio: 21/9;
-    }
-
-    /* Project info module */
-    .project-info-module {
-      display: grid;
-      grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
-      gap: 40px 56px;
-      margin-bottom: 56px;
-      align-items: start;
-    }
-    .project-info-left {
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-      max-width: 280px;
-      min-width: 0;
-    }
-    .project-info-meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 28px 40px;
-    }
-    .project-info-meta-item {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      text-align: left;
-      min-width: 0;
-    }
-    .project-info-meta-item .label {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--text-strong);
-    }
-    .project-info-meta-item .value {
-      font-size: 14px;
-      font-weight: 400;
-      color: var(--muted);
-      line-height: 1.45;
-      max-width: none;
-    }
-    .project-info-right {
-      justify-self: end;
-      width: 100%;
-      max-width: 620px;
-      margin-left: 0;
-      margin-right: 0;
-      min-width: 0;
-    }
-    .project-info-right h2 {
-      font-size: clamp(28px, 4vw, 40px);
-      font-weight: 500;
-      letter-spacing: -0.03em;
-      line-height: 1.2;
-      margin: 0 0 24px;
-      color: var(--text-strong);
-    }
-    .project-info-right p {
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 1.6;
-      margin: 0 0 16px;
-      color: var(--text-strong);
-    }
-    .project-info-right p:last-child {
-      margin-bottom: 0;
-    }
-    /* Spotify case study prose (same as spotify.html .project-info-module--tight) */
-    .project-info-module--tight {
-      gap: 48px 80px;
-      margin-bottom: 56px;
-    }
-    .project-info-module--tight .project-info-spacer {
-      min-height: 2em;
-    }
-    .project-info-module--tight .project-info-right h2 {
-      font-size: clamp(26px, 3.5vw, 36px);
-      font-weight: 400;
-      letter-spacing: -0.03em;
-      line-height: 1.12;
-      margin: 0 0 24px;
-      color: var(--text-strong);
-    }
-    .project-info-module--tight .project-info-right p {
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 1.5;
-      margin: 0 0 12px;
-      color: var(--text-strong);
-    }
-    .project-info-module--tight .project-info-right p:last-child {
-      margin-bottom: 0;
-    }
-    .project-info-right h3 {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      font-weight: 600;
-      margin: 28px 0 10px;
-      color: var(--text-strong);
-    }
-    .project-info-right h3:first-of-type {
-      margin-top: 0;
-    }
-    .project-info-right hr {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin: 26px 0;
-    }
-    @media (max-width: 900px) {
-      .project-info-module {
-        grid-template-columns: 1fr;
-        gap: 32px;
-      }
-      .project-info-right {
-        margin-left: 0;
-        max-width: none;
-      }
-    }
-    @media (max-width: 768px) {
-      .project-info-module {
-        margin-bottom: 40px;
-      }
-      .project-image {
-        margin-bottom: 40px;
-      }
-    }
-
-    /* Two column layout for some sections - same rhythm as spotify.html */
-    .two-column {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-      margin: 0 0 80px 0;
-    }
-    .two-column .project-image {
-      margin: 0;
-      background: #0a0a0a;
-    }
-    @media (max-width: 768px) {
-      .two-column {
-        grid-template-columns: 1fr;
-        gap: 40px;
-        margin-bottom: 40px;
-      }
-    }
-    .two-column .project-image img,
-    .two-column .project-image video {
-      width: 100%;
-      height: auto;
-      display: block;
-      vertical-align: bottom;
-    }
-    .two-column .project-image.project-image--embed video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-    }
-    .two-column .project-image:has(video) {
-      position: relative;
-      z-index: 1;
-    }
-    /* Diagram: white ground, image centered with a little breathing room off the edges */
-    .two-column .project-image.project-image--diagram {
-      background: #ffffff;
-      display: flex;
-      align-items: center;
-      padding: 4%;
-    }
-    .project-image--tail {
-      background: #0a0a0a;
-    }
-    .project-image--tail img,
-    .project-image--tail video {
-      width: 100%;
-      height: auto;
-      display: block;
-      vertical-align: bottom;
-    }
-
-    .project-footer {
-      padding: 120px 40px 80px;
-      max-width: 1600px;
-      margin: 0 auto;
-    }
-    .next-project {
-      display: inline-block;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--muted);
-      margin-bottom: 16px;
-      font-weight: 600;
-    }
-    .next-project-link {
-      font-size: clamp(40px, 6vw, 72px);
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      color: var(--text-strong);
-      transition: color 0.2s ease;
-    }
-    .next-project-link:hover {
-      color: var(--muted-hover);
-    }
-
-    footer {
-      padding: 48px 40px;
-      font-size: 14px;
-      opacity: 0.6;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 24px;
-      max-width: 1600px;
-      margin: 0 auto;
-    }
-    footer a { text-decoration: underline; text-underline-offset: 4px; }
-
-    /* Mobile optimizations - same header + content as spotify.html */
-    @media (max-width: 768px) {
-      .navbar {
-        padding: 20px 20px;
-      }
-      .navbar .name {
-        font-size: 16px;
-      }
-      .nav-links {
-        gap: 20px;
-        font-size: 16px;
-      }
-      .project-header {
-        min-height: auto;
-        padding: 100px 20px 40px;
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .project-header h1 {
-        font-size: clamp(48px, 12vw, 80px);
-        margin-top: 0;
-      }
-      .project-meta {
-        position: static;
-        transform: none;
-        margin-top: 40px;
-        flex-direction: column;
-        gap: 24px;
-      }
-      .project-content {
-        padding: 40px 20px 80px;
-      }
-      .project-footer {
-        padding: 80px 20px 60px;
-      }
-      .next-project-link {
-        font-size: clamp(32px, 8vw, 48px);
-      }
-      footer {
-        padding: 40px 20px;
-      }
-    }
-  </style>
 </head>
-<body class="light">
-
-  <nav class="navbar">
-    <a href="index.html" class="name">Sebastian Hendel</a>
-    <div class="nav-links">
-      <a href="work.html">Works</a>
-      <a href="index.html#about">About</a>
-    </div>
+<body class="case" style="--tint: var(--carbo)">
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html">Sebastian Hendel</a>
+    <ul>
+      <li><a href="work.html">Work</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
   </nav>
 
-  <header class="project-header">
-    <h1>Carbo Culture</h1>
-    <div class="project-meta">
-      <div class="project-meta-item">
-        <span class="project-meta-label">Studio</span>
-        <span class="project-meta-value">Bakken &amp; Bæck</span>
-      </div>
-      <div class="project-meta-item">
-        <span class="project-meta-label">Year</span>
-        <span class="project-meta-value">2023</span>
-      </div>
-      <div class="project-meta-item">
-        <span class="project-meta-label">Role</span>
-        <span class="project-meta-value">Senior Product Manager</span>
-      </div>
-    </div>
-  </header>
+  <main id="main">
+    <header class="case-head">
+      <h1>Carbo Culture</h1>
+      <p>A brand and website that make carbon removal tangible.</p>
+      <dl class="facts"><dt>Year</dt><dd>2023</dd><dt>Role</dt><dd>Senior Product Manager</dd><dt>Studio</dt><dd>Bakken &amp; Bæck</dd></dl>
+    </header>
 
-  <main class="project-content">
-    <!--
-      Hero: logo-bw.mp4. Landscape clip live_action_nature.mp4 sits in former Frame 4 slot; still is cc-frame-4.png.
-    -->
-
-    <div id="carbo-hero-video" class="project-image hero hero--video">
-      <video src="carbo-culture/logo-bw.mp4" poster="carbo-culture/logo-bw-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
-      <img class="mobile-still" src="carbo-culture/carboculture-logo.png" alt="Carbo Culture: logo">
+    <div class="case-media">
+      <figure class="hero-media" style="view-transition-name: carbo-culture"><video src="media/carbo-home.mp4" poster="media/carbo-home.jpg" muted loop playsinline preload="metadata" aria-label="Carbo Culture film"></video></figure>
     </div>
 
-    <div class="project-info-module project-info-module--tight">
-      <div class="project-info-left">
-        <div class="project-info-meta-row">
-          <div class="project-info-meta-item">
-            <span class="label">Project</span>
-            <span class="value">Visual Identity Website<br>2023</span>
-          </div>
-          <div class="project-info-meta-item">
-            <span class="label">Work</span>
-            <span class="value">Product management, delivery, cross-team coordination</span>
-          </div>
-        </div>
-        <div class="project-info-meta-item">
-          <span class="label">Team</span>
-          <span class="value">Design, Engineering, Product (B&amp;B + Carbo Culture)</span>
-        </div>
+    <section class="story">
+      <h2>The science, made easy to see</h2>
+      <div>
+        <p>Carbo Culture turns waste biomass into stable carbon. It is complex technology, and it needed a clear story.</p>
+        <p>We built a new identity and website, with a system that covers brand, product and storytelling.</p>
+        <p>Custom 3D, motion and film shot on location carry the explanation.</p>
       </div>
-      <div class="project-info-right">
-        <h2>Making carbon removal tangible</h2>
-        <p>We translated a complex technology into a clear, engaging, and visually compelling experience, without losing its depth.</p>
-        <p>Through a full-spectrum design approach, we developed a new brand identity and website, alongside a flexible system spanning brand, product, and storytelling.</p>
-        <p>From early explorations to a cohesive visual language, we brought Carbo Culture’s process to life.</p>
-        <p>We created custom 3D assets, CGI, motion design, and filmed content to make the science both accessible and distinctive.</p>
-        <p>The result is a clearer narrative, stronger presence, and a platform built to support growth and partnerships.</p>
-      </div>
+    </section>
+
+    <div class="case-media gallery">
+      <figure class="span"><img src="media/carbo-social.webp" alt="Grid of Carbo Culture brand applications" loading="lazy" decoding="async"></figure>
+      <figure><img src="media/carbo-moss.webp" alt="Carbo Culture logo over moss" loading="lazy" decoding="async"></figure>
+      <figure><img src="media/carbo-diagrams.webp" alt="Diagrams explaining the uses of biochar" loading="lazy" decoding="async"></figure>
+      <figure class="span"><video src="media/carbo-nature.mp4" poster="media/carbo-nature.jpg" muted loop playsinline preload="none" aria-label="Film: redwood bark and forest"></video></figure>
+      <figure><img src="media/carbo-site.webp" alt="Carbo Culture website: Captured by nature, secured by us" loading="lazy" decoding="async"></figure>
+      <figure><video src="media/carbo-plant.mp4" poster="media/carbo-plant.jpg" muted loop playsinline preload="none" aria-label="Film: hands going over the plans of the facility"></video></figure>
+      <figure class="span"><img src="media/carbo-shell.webp" alt="Carbo Culture logo on a walnut shell" loading="lazy" decoding="async"></figure>
     </div>
 
-    <div class="two-column">
-      <div class="project-image">
-        <img src="carbo-culture/cc-01.png" alt="Carbo Culture: campaign visual">
-      </div>
-      <div class="project-image">
-        <img src="carbo-culture/cc-frame-2.png" alt="Carbo Culture: screen 2">
-      </div>
-    </div>
-
-    <div id="carbo-video-nature" class="project-image project-image--embed">
-      <video
-        src="carbo-culture/live_action_nature.mp4"
-        poster="carbo-culture/live_action_nature-poster.jpg"
-        autoplay muted loop playsinline
-        preload="metadata"
-        aria-label="Carbo Culture: live action (nature)"></video>
-      <img class="mobile-still" src="carbo-culture/carboculture-nature-finland-3.jpg" alt="Carbo Culture: nature (Finland)">
-    </div>
-
-    <div class="project-image">
-      <img src="carbo-culture/cc-frame-4.png" alt="Carbo Culture: brand frame">
-    </div>
-
-    <div class="two-column">
-      <div class="project-image project-image--diagram">
-        <img src="carbo-culture/cc-group-9649.png" alt="Carbo Culture: carbon cycle diagram">
-      </div>
-      <div id="carbo-video-live-action" class="project-image project-image--embed">
-        <video
-          src="carbo-culture/live_action.mp4"
-          poster="carbo-culture/live_action-poster.jpg"
-          autoplay muted loop playsinline
-          preload="metadata"
-          aria-label="Carbo Culture: live action"></video>
-        <img class="mobile-still" src="carbo-culture/carboculture-kerava-2.jpg" alt="Carbo Culture: Kerava facility">
-      </div>
-    </div>
-
-    <div class="project-image">
-      <img src="carbo-culture/carboculture-nature-california-1.png" alt="Carbo Culture: California nature">
-    </div>
-
-    <div class="project-image project-image--tail">
-      <img src="carbo-culture/cc-frame-1.png" alt="Carbo Culture: screen 1">
-    </div>
-
+    <a class="next" href="lassie.html" style="--next: var(--lassie)">
+      <span>Next</span>
+      <strong>Lassie <i aria-hidden="true">→</i></strong>
+    </a>
   </main>
 
-  <div class="project-footer">
-    <span class="next-project">Next Project</span><br>
-    <a href="tonscan.html" class="next-project-link">Tonscan →</a>
-  </div>
-
-  <footer>
-    <span>© 2026 Sebastian Hendel</span>
-    <a href="mailto:sebastianhendel@gmail.com">Contact</a>
+  <footer class="foot" id="contact">
+    <a class="mail" href="mailto:sebastianhendel@gmail.com">sebastianhendel@gmail.com</a>
+    <div>
+      <button type="button" data-copy="sebastianhendel@gmail.com" hidden>Copy email</button>
+      <a href="https://www.linkedin.com/in/sebastianhendel/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.instagram.com/sebastianhendel/" target="_blank" rel="noopener">Instagram</a>
+      <span>© 2026 Sebastian Hendel</span>
+    </div>
   </footer>
-
-  <script>
-    /* Play videos on viewport intersect so Safari / iOS / low-power mode don't leave them paused as black rectangles. */
-    (function () {
-      if (!('IntersectionObserver' in window)) return;
-      /* Mobile shows static stills; drop the video sources so they never download. */
-      if (window.matchMedia('(max-width: 768px)').matches) {
-        document.querySelectorAll('#carbo-hero-video video, #carbo-video-nature video, #carbo-video-live-action video').forEach(function (v) {
-          v.pause();
-          v.removeAttribute('src');
-          v.load();
-        });
-        return;
-      }
-      var prefersReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var videos = Array.prototype.slice.call(document.querySelectorAll('video'));
-      if (!videos.length) return;
-      if (prefersReduce) {
-        videos.forEach(function (v) { try { v.pause(); } catch (e) {} });
-        return;
-      }
-      function tryPlay(v) {
-        try {
-          /* iOS only autoplays when muted is set as a JS property, not just the HTML attribute. */
-          v.muted = true;
-          v.playsInline = true;
-          var p = v.play();
-          if (p && typeof p.catch === 'function') {
-            p.catch(function () {
-              v.addEventListener('loadeddata', function onReady() {
-                v.removeEventListener('loadeddata', onReady);
-                v.play().catch(function () {});
-              }, { once: true });
-              if (v.preload !== 'auto') {
-                try { v.load(); } catch (e) {}
-              }
-            });
-          }
-        } catch (e) {}
-      }
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          var v = entry.target;
-          if (entry.isIntersecting) {
-            tryPlay(v);
-          } else {
-            try { v.pause(); } catch (e) {}
-          }
-        });
-      }, { threshold: 0.25 });
-      videos.forEach(function (v) { io.observe(v); });
-      /* Low Power Mode / strict autoplay blocks muted autoplay; start in-view videos on the first user gesture. */
-      function kickInView() {
-        var vh = window.innerHeight || document.documentElement.clientHeight;
-        videos.forEach(function (v) {
-          var r = v.getBoundingClientRect();
-          if (r.bottom > 0 && r.top < vh) tryPlay(v);
-        });
-      }
-      ['touchstart', 'pointerdown', 'click'].forEach(function (evt) {
-        window.addEventListener(evt, kickInView, { once: true, passive: true });
-      });
-    })();
-
-    /* Drop video decode/network when leaving so the next page is not stuck behind range requests. */
-    window.addEventListener('pagehide', function (ev) {
-      if (ev.persisted) return;
-      document.querySelectorAll('video').forEach(function (v) {
-        v.pause();
-        v.removeAttribute('src');
-        v.load();
-      });
-    });
-  </script>
-
+  <script src="site.js"></script>
 </body>
 </html>
